@@ -1,0 +1,4 @@
+- DNS
+- Analytics, Tracking Pixels
+- Third Party Embeds
+- Licensed WebFonts
