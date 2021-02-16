@@ -2,3 +2,7 @@
 - Analytics, Tracking Pixels
 - Third Party Embeds
 - Licensed WebFonts
+- Favicon
+- meta / og tags
+- cloud / hosting environment
+- Staging environment
