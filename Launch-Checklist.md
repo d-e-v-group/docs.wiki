@@ -1,0 +1,7 @@
+- HOSTING
+- DNS
+- Caching
+- Optimization
+- Favicon
+- Meta
+- Sharing
