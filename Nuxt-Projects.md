@@ -29,8 +29,20 @@ WP_GRAPHQL_ENDPOINT=https://PROJECT-URL.com/graphql
 ## GraphQL
 - We use `nuxt-graphql-request` to handle our GraphQL connection. 
 - Common / reusable .gql snippets can be found here: `gql/common.js` and used in your code as a template literal expression.
-- We use 
+- We use the following pattern to get the data for our page, and parse the data correctly if its a page preview.
+    - Previews only work if the following are configured correctly
+        - Both frontend and backend are on the same domain.
+        - `nuxt.config.js` is configured to send credentials.
+        - WPGraphQL CORS plugin is configured on the CMS 
 ```javascript
+  // gql_content is the gql content we need for this page
+  const gql_content = `
+    id
+    slug
+    title
+    content
+  `
+  // ...
   async asyncData({ $graphql, route }) {
     const query = gql`
       query MyQuery {
