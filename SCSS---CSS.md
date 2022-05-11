@@ -53,7 +53,10 @@
     - Generic container classes like: `.wrapper` , `.container`, `.outer` are ok for "wrap it in a div and call it a day" situations.
 - Avoid `margin-top`. We try to set a standard where margins are set on a sections bottom, OR a `.section-spacer` element is used. This way if section elements are not present, they consistently push content below them down ensuring proper spacing.
 - Avoid using `!important`. Only use `!important` if there is no alternative.
-- Use SCSS media queries within rules: We use a 'breakpoint' mixin to handle responsive SCSS rules, these rules will be nested within a selector's default rule. See the various breakpoint mixin variables and options here: `assets/styles/resources/_mixins.scss`
+
+## Responsive 
+- We use a 'breakpoint' mixin to handle responsive SCSS rules.
+- Use SCSS media query rules will be nested within a selector's default rule.
 
 ```scss
 
