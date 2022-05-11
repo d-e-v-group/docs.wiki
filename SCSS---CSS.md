@@ -1,12 +1,12 @@
 ## Styling approach
 - In general we try to keep html markup as minimal as possible. We use helper classes sparingly and instead rely on SCSS mixins and variables to keep our code clean.
 - Use content descriptive class names to define and namespace larger content blocks
+    - Content descriptive means related to the content not the visual layout.
+        - Avoid classes that describe the visual design: `.top-blue-box`
+        - Instead describe the content: `.feature-header`
     - Larger content block could be a `<section>` element.
         - Try to rely on html elements to define the content within. Classes are ok, but try and be minimal.
-    - Content descriptive means related to the content not the visual layout.
-        - Avoid classes that describe the visual design: '.top-blue-box'
-        - Instead describe the content: '.feature-header'
-    - Generic container classes like: `.wrapper` , `.container`, `.outer` are ok for "wrap it in a div and call it a day" situations.
+- Generic container classes like: `.wrapper` , `.container`, `.outer` are ok for "wrap it in a div and call it a day" situations.
 - Avoid `margin-top`. We try to set a standard where margins are set on a sections bottom, OR a `.section-spacer` element is used. This way if section elements are not present, they consistently push content below them down ensuring proper spacing.
 - Avoid using `!important`. Only use `!important` if there is no alternative.
 
@@ -15,37 +15,28 @@
 - In general: most important in terms of layout to least important.
 ```scss
 .classname {
-  /* SCSS INCLUDES */
-  @include spacing;
-  /* POSITION AND LAYOUT */
-  position: absoute;
-  top: 0;
-  left: 10px;
-  /* DISPLAY AND VISIBILITY */
-  display: flex;
-  /* CLIPPING AND OVERFLOW */
-  overflow: hidden;
-  /* BOX MODEL */
-  margin: 20px;
-  padding: 20px;
-  border: 1px solid black;
-  /* ANIMATION */
-  transition: all 0.2s ease-in;
-  /* BACKGROUND */
-  background-color: pink; // Always use background-color! 
-  /* TYPOGRAPHY */
-  font-size: 2em;
-  color: black;
-  /* Nested Classes and Pseudos */
-  a {
-    text-decoration: underline;
-  }
-  &:hover {
-    background: aqua;
-    a {
-      color: purple;
-    }
-  } 
+  @include spacing;                /*   1. SCSS Includes (non responsive)  */
+  position: absoute;               /*   2. Position and Layout             */
+  top: 0;                          /*      Position and Layout             */
+  left: 10px;                      /*      Position and Layout             */
+  display: flex;                   /*   3. Display and Visibility          */
+  overflow: hidden;                /*   4. Overflow and Clipping           */
+  margin: 20px;                    /*   5. Box Model                       */
+  padding: 20px;                   /*      Box Model                       */
+  border: 1px solid black;         /*      Box Model                       */
+  transition: all 0.2s ease-in;    /*   6. Animation                       */
+  background-color: pink;          /*   7. Background                      */
+  font-size: 2em;                  /*   8. Typography                      */
+  color: black;                    /*      Typography                      */
+  @include breakpoint(small) {     /*   9. Responsive rules                */
+    background-color: yellow;      /*      Responsive rules                */
+  }                                /*      Responsive rules                */
+  a {                              /*  10. Nested rules                    */
+    text-decoration: underline;    /*      Nested rules                    */
+  }                                /*      Nested rules                    */
+  &:hover {                        /*  11. Pseudo rules                    */
+    background: aqua;              /*      Pseudo rules                    */
+  }                                /*      Pseudo rules                    */
 }
 ```
 
