@@ -1,11 +1,11 @@
-## Setup / Workflow
+# Setup / Workflow
 - clone repo
 - install `npm i`
 - create .env file (instructions in the comments below)
 - run `npm run dev` to start up the local dev environment.
 - Its good practice to periodically run `npm run generate` and view the console output to see if there are any build errors that might need to be adjusted. This type of error might not present itself during dev. 
 
-## Nuxt Project Overview
+# Nuxt Project Overview
 - We generally use Nuxt for static sites. Target set in `nuxt.config.js` will be set to `static`
 - Files within the `pages` folder automatically get routes and rendered as pages.
 - Pages may contain components from the `components` folder
