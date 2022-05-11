@@ -12,6 +12,7 @@
 
 ## CSS declaration order
 - Based on [https://9elements.com/css-rule-order/](https://9elements.com/css-rule-order/)
+- In general: most important in terms of layout to least important.
 ```scss
 .classname {
   /* SCSS INCLUDES */
