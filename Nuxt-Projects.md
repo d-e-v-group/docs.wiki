@@ -1,32 +1,31 @@
 # Nuxt
 
-Project QA board: https://trello.com/b/O76obSoL/susan-david-dev
-Repo: https://github.com/feemcgill/susan-david
-
-### Setup
+### Setup / Workflow
 - clone repo
 - install `npm i`
 - create .env file (instructions in the comments below)
 - run `npm run dev` to start up the local dev environment.
+- Its good practice to periodically run `npm run generate` and view the console output to see if there are any build errors that might need to be adjusted. This type of error might not present itself during dev. 
 
-### Workflow
-- Clone the `main` branch and create a `dixit` branch. Commit your changes to `dixit`. Submit a PR with your changes into the `main` branch. This site is not yet launched so its ok to PR directly into `main`.
-- See your list of tasks in the 'Dixit Todo' column of the Project QA Board. 
-    - Feel free to communicate any issues, questions or comments on the specific ToDo cards.
-
-### Editing CMS
-- WP credentials below in comments. 
-- Since this is a headless system and frontend will be a static site, a build needs to be run to deploy latest CMS changes to production / staging. There is a 'Deploy Website' button on the top toolbar in Wordpress which will trigger a build. This is not necessary for local dev however.
-
-### Nuxt Projects
-- This is a Nuxt.js project with a headless Wordpress backend.
+### Nuxt Project Overview
 - Files within the `pages` folder automatically get routes and rendered as pages.
 - Pages may contain components from the `components` folder
 - Both pages and components are written in .vue files: html, js and scss are contained within these files
 - Global scss for the project is located here: `assets/styles/global.scss`
-- We are using `styleResources` which make SCSS variables and mixins available to components and pages. The following files contain these global vars and mixins. These resources are found here: `assets/styles/resources/`
-- Non-CMS Image assets belong in the `static` folder
+- We are using `styleResources` which make SCSS variables and mixins available to components and pages. The following files contain these global vars and mixins. These resources are found here: `assets/styles/resources/` and are made available to the project via `nuxt.config.js`
+    - Do not add any specific css rules to these files. Only variables and mixins. Any and all specific css rules will be rendered in every component and will bloat the compiled code.
+- Non-CMS Image assets, fonts and other static assets belong in the `static` folder. They can be accessed in the code as if they are located in the site root. [https://nuxtjs.org/docs/get-started/installation](https://nuxtjs.org/docs/get-started/installation)
 - See nuxt.js documentation if you have any further issues and I am not available 
+
+
+### Connecting to and Deploying from Wordpress CMS
+- Most of our Nuxt projects have a headless Wordpress CMS. Since this is a headless system and frontend will be a static site, a build needs to be run to deploy latest CMS changes to production / staging. There is a 'Deploy Website' button on the top toolbar in Wordpress which will trigger a build. This is not necessary for local dev however.
+- Create a `.env` file with a variable for the graphql endpoint. Should be something like this:
+```
+WP_GRAPHQL_ENDPOINT=https://wp.susandavid.com/graphql
+```
+
+
 
 ### Responsive 
 - We use a 'breakpoint' mixin to handle responsive SCSS rules, these rules will be nested within a selector's default rule. See the various breakpoint mixin variables and options here: `assets/styles/resources/_mixins.scss`
