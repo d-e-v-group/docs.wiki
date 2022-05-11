@@ -1,5 +1,3 @@
-# Nuxt
-
 ## Setup / Workflow
 - clone repo
 - install `npm i`
