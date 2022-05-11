@@ -35,14 +35,15 @@ WP_GRAPHQL_ENDPOINT=https://PROJECT-URL.com/graphql
         - `nuxt.config.js` is configured to send credentials.
         - WPGraphQL CORS plugin is configured on the CMS 
 ```javascript
-  // gql_content is the gql content we need for this page
-  const gql_content = `
-    id
-    slug
-    title
-    content
-  `
-  // ...
+// gql_content is the gql content we need for this page
+const gql_content = `
+  id
+  slug
+  title
+  content
+`
+// ...
+export default {
   async asyncData({ $graphql, route }) {
     const query = gql`
       query MyQuery {
@@ -62,9 +63,13 @@ WP_GRAPHQL_ENDPOINT=https://PROJECT-URL.com/graphql
     }
     return { page };
   },
-
+}
 ```
-
+## Useful Components
+- Checkout `components/Link.vue` and `components/FadeImage.vue` use these when you can.
+## SEO 
+- Some projects we use the Yoast SEO plugin to edit metadata, on others we create our own using ACF. 
+- We use Nuxt's `head` property, and do some data wrangling in our `plugins/meta.js` plugin. 
 ## Responsive 
 - We use a 'breakpoint' mixin to handle responsive SCSS rules, these rules will be nested within a selector's default rule. See the various breakpoint mixin variables and options here: `assets/styles/resources/_mixins.scss`
 - In the example below we will set `.element`'s default font size to 20px and reduce it to 10px for small screens:
