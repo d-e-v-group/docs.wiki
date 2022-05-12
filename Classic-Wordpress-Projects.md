@@ -20,7 +20,7 @@ gulp
 
 ```
 add_filter('pre_option_upload_url_path', function ($upload_url_path) {
-    return 'http://hudsoninstitute.com/wp-content/uploads';
+    return 'http://STAGING_SITE_URL/wp-content/uploads';
 });
 
 ```
